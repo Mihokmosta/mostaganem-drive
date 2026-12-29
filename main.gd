@@ -1,7 +1,7 @@
 extends Node3D
 
-const ROADS_PATH := "res://data/mostaganem_roads.json"
-const BLDG_PATH := "res://data/mostaganem_buildings.json"
+const ROADS_PATH := "res://mostaganem_roads.json"
+const BLDG_PATH := "res://mostaganem_buildings.json"
 const ROAD_W := {"motorway": 16.0, "trunk": 14.0, "primary": 12.0, "secondary": 10.0, "tertiary": 8.0}
 const LAMP_TYPES := ["primary", "secondary", "trunk", "tertiary"]
 const MAX_SPOTS := 16
@@ -188,8 +188,6 @@ func _make_spots() -> void:
 		s.spot_range = 28.0
 		s.spot_angle = 38.0
 		s.shadow_enabled = false
-		s.volumetric_fog_enabled = true
-		s.volumetric_fog_energy = 3.0
 		s.rotation_degrees = Vector3(-90, 0, 0)
 		s.visible = false
 		add_child(s)
