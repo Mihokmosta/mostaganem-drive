@@ -2,12 +2,11 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     container: barichello/godot-ci:4.2
     env:
       GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /tmp/debug.keystore
@@ -22,9 +21,6 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass android -keypass android \
             -dname "CN=Android Debug,O=Android,C=US"
-
-      - name: Import project
-        run: godot --headless --import || true
 
       - name: Export APK
         run: |
